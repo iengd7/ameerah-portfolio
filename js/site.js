@@ -72,7 +72,7 @@
     "tl.5.t": "Founded Saudi Panther",
     "tl.5.d": "Ameerah launched Saudi Panther, Saudi Arabia's first local news channel on Snapchat.",
     "tl.6.t": "The year of transformation",
-    "tl.6.d": "Saudi Panther established its reputation and earned its audience's trust. Follower numbers and views surged. That year, Ameerah resigned after 21 years in education.",
+    "tl.6.d": "Saudi Panther established its reputation and earned its audience's trust. Follower numbers and views surged. That year, Ameerah retired after 21 years in education.",
     "tl.7.t": "Expanded to TikTok", "tl.7.d": "Saudi Panther opened its TikTok account, which now has more than 800,000 followers.",
     "tl.8.t": "Expanded to X", "tl.8.d": "Saudi Panther opened its X account, which now has more than 300,000 followers.",
     "tl.9.y": "Today", "tl.9.t": "Chief Executive Officer and Head of Publishing",
