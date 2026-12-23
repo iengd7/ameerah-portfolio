@@ -1,7 +1,7 @@
 /* Ameerah Bin Obaid — portfolio behaviour.
    Progressive enhancement: the page reads fully in Arabic without this file.
-   Parts: language, theme, navigation, reveals, hero, story card, rosette canvas, marquees, counters,
-   timeline, books, motto, pointer effects, CV download. */
+   Parts: language, theme, navigation, first sight, counters, chapters, rosette canvas, scroll-led parts
+   (statement, timeline, front page), books, motto, CV download. */
 (function () {
   "use strict";
 
@@ -32,29 +32,26 @@
 
     "hero.kicker": "Founder, Chief Executive Officer and Head of Publishing at Saudi Panther",
     "hero.n1": "Ameerah", "hero.n2": "Bin Obaid",
-    "hero.role": "In 2017, Ameerah launched Saudi Arabia's first local news channel on Snapchat.",
-    "hero.lead": "According to Snap's statistics, the channel has more than 5.8 million followers and records 9 billion views every 28 days.",
+    "hero.role": "In 2017, Ameerah launched Saudi Arabia’s first local news channel on Snapchat.",
     "hero.cta1": "View the timeline",
 
     "story.title": "Three chapters",
-    "story.c1.no": "Chapter one", "story.c1.name": "Education",
+    "story.c1.name": "Education",
     "story.c1.desc": "years with the Ministry of Education", "story.c1.link": "See the milestones",
-    "story.c2.no": "Chapter two", "story.c2.name": "Writing",
+    "story.c2.name": "Writing",
     "story.c2.desc": "published books: Mawaedi and Banbino", "story.c2.link": "Browse the books",
-    "story.c3.no": "Chapter three", "story.c3.years": "Since 2017", "story.c3.name": "News media",
+    "story.c3.years": "Since 2017", "story.c3.name": "News media",
     "story.c3.fig": "5.8<small>M+</small>", "story.c3.desc": "Saudi Panther followers on Snapchat",
     "story.c3.link": "Explore Saudi Panther",
-    "story.prev": "Previous chapter", "story.next": "Next chapter",
 
     "about.title": "From one channel to a media company followed by millions",
-    "about.at": "Her roles at Saudi Panther",
-    "role.1": "Founder", "role.2": "Chief Executive Officer", "role.3": "Head of Publishing",
+    "role.3": "Head of Publishing",
     "about.p1": "Saudi Panther began as a single Snapchat channel in 2017.",
     "about.p2": "Ameerah Bin Obaid now leads a news media company publishing on Snapchat, TikTok and X. She also serves as Head of Publishing.",
     "about.p3": "Saudi Panther has successful, long-term marketing partnerships with organisations including Al Rajhi Bank, stc and Saudi Aramco. Ameerah also spent 21 years in education and published two books.",
-    "fact.1": "Followers on Snapchat", "fact.2": "Views every 28 days",
+    "fact.1": "Followers on Snapchat", "fact.2": "Views every 28 days, per Snap’s statistics",
     "fact.3": "Years with the Ministry of Education", "fact.4": "Published books",
-    "u.b": "B", "u.mplus": "M+", "u.kplus": "K+", "u.kfollow": "K+ followers",
+    "u.b": "B", "u.mplus": "M+", "u.kplus": "K+",
     "lg.pnu": "Princess Nourah bint Abdulrahman University", "lg.moe": "Ministry of Education", "lg.sp": "Saudi Panther logo",
 
     "journey.title": "Career milestones",
@@ -63,56 +60,53 @@
     "tl.1.t": "Graduated in mathematics",
     "tl.1.d": "From the College of Education, now part of Princess Nourah bint Abdulrahman University.",
     "tl.2.t": "Began working in education",
-    "tl.2.d": "Ameerah worked under the Ministry of Education for 21 years.", "tl.2.m": "years in education",
+    "tl.2.d": "Ameerah worked under the Ministry of Education for 21 years.",
     "tl.3.t": "Mawaedi, her first book",
     "tl.3.d": "Published in Riyadh under the name <bdi lang=\"ar\" dir=\"rtl\">أميرة العبيد</bdi>, the book covers cooking and the art of setting the table.",
     "tl.4.t": "Banbino, her second book",
-    "tl.4.d": "A guide to children's parties: 18 parties, each with its own theme and details.",
-    "tl.4.m1": "parties", "tl.4.m2": "pages",
+    "tl.4.d": "A guide to children’s parties: 18 parties, each with its own theme and details.",
     "tl.5.t": "Founded Saudi Panther",
-    "tl.5.d": "Ameerah launched Saudi Panther, Saudi Arabia's first local news channel on Snapchat.",
+    "tl.5.d": "Ameerah launched Saudi Panther, Saudi Arabia’s first local news channel on Snapchat.",
     "tl.6.t": "The year of transformation",
-    "tl.6.d": "Saudi Panther established its reputation and earned its audience's trust. Follower numbers and views surged. That year, Ameerah retired after 21 years in education.",
+    "tl.6.d": "Saudi Panther established its reputation and earned its audience’s trust. Follower numbers and views surged. That year, Ameerah retired after 21 years in education.",
     "tl.7.t": "Expanded to TikTok", "tl.7.d": "Saudi Panther opened its TikTok account, which now has more than 800,000 followers.",
     "tl.8.t": "Expanded to X", "tl.8.d": "Saudi Panther opened its X account, which now has more than 300,000 followers.",
     "tl.9.y": "Today", "tl.9.t": "Chief Executive Officer and Head of Publishing",
     "tl.9.d": "Ameerah leads Saudi Panther and heads its publishing activities. The company publishes on Snapchat, TikTok and X.",
-    "tl.9.m1": "M+ followers on Snapchat", "tl.9.m2": "B views every 28 days",
 
-    "books.title": "Two books on cooking and children's parties",
+    "books.title": "Two books on cooking and children’s parties",
     "books.note": "Both books were published under the name <bdi lang=\"ar\" dir=\"rtl\">أميرة العبيد</bdi>.",
-    "book.1.kind": "First book", "book.1.tag": "Cooking and table setting",
-    "book.1.desc": "Mawaedi (My Table) presents the table in inventive ways with simple materials, and ties the tables of the countries it features to their details: plates, glasses and napkins.",
-    "book.1.m1": "Riyadh, 1430 AH", "book.isbn": "ISBN",
+    "book.1.tag": "Cooking and the art of setting the table",
+    "book.1.desc": "Mawaedi (My Table) brings together cooking and the art of setting the table. Ameerah moves between the tables of different countries and brings out the character of each in its plates, glasses and napkins, with inventive ideas and simple materials.",
+    "book.1.hit": "The book was a great success after publication.",
     "book.1.alt": "Cover of the book Mawaedi (My Table)", "book.2.alt": "Cover of the book Banbino",
-    "book.2.kind": "Second book", "book.2.tag": "For children's parties",
+    "book.2.tag": "For children’s parties",
     "book.2.desc": "Across more than 450 pages, Banbino presents 18 themed parties for children.",
 
-    "panther.title": "Saudi Arabia's first local news channel on Snapchat",
+    "panther.title": "Saudi Arabia’s first local news channel on Snapchat",
     "panther.p1": "Ameerah Bin Obaid founded Saudi Panther in 2017 and launched its news channel on Snapchat.",
-    "panther.p2": "The year 2020 was a turning point for Saudi Panther: the channel's reputation and its audience's trust took hold, and followers and views surged. Today the company publishes on Snapchat, TikTok and X.",
-    "dial.unit": "billion views", "dial.cap": "every 28 days, per Snap's statistics",
+    "panther.p2": "The year 2020 was a turning point for Saudi Panther: the channel’s reputation and its audience’s trust took hold, and followers and views surged. Today the company publishes on Snapchat, TikTok and X.",
+    "dial.unit": "billion views", "dial.cap": "every 28 days, per Snap’s statistics",
     "ledger.title": "Followers by platform",
     "pl.snap": "Snapchat", "pl.snap.s": "since 2017", "pl.tiktok": "TikTok", "pl.tiktok.s": "since 2023",
     "pl.x": "X", "pl.x.s": "since 2024", "pl.in": "LinkedIn", "pl.web": "Official website",
 
-    "pub.title": "Publishing and Saudi Panther's charter",
+    "pub.title": "Publishing and Saudi Panther’s charter",
     "motto.q": "We monitor. We analyse. We bring you the truth.",
-    "motto.by": "Saudi Panther's motto, translated from Arabic",
+    "motto.by": "Saudi Panther’s motto, translated from Arabic",
     "pub.1.d": "Ameerah Bin Obaid serves as both Chief Executive Officer and Head of Publishing at Saudi Panther, which publishes its news on Snapchat, TikTok and X.",
-    "pub.2.l": "From Saudi Panther's charter", "pub.2.t": "The higher national interest",
+    "pub.2.l": "From Saudi Panther’s charter", "pub.2.t": "The higher national interest",
     "pub.3.t": "Objectivity and neutrality",
+    "imp.since": "Founded", "imp.on": "Publishes on", "imp.list": "Snapchat, TikTok and X", "imp.ceo": "Founder and Chief Executive Officer",
 
     "partners.title": "Successful, long-term marketing partnerships",
-    "partners.lead": "Saudi Panther's marketing partners include the organisations below, among others.",
+    "partners.lead": "Saudi Panther’s marketing partners include the organisations below, among others.",
     "partners.fine": "Logos belong to their respective owners.",
     "pt.alrajhi": "Al Rajhi Bank", "pt.aramco": "Saudi Aramco", "pt.albilad": "Bank Albilad", "pt.aljazira": "Bank AlJazira",
     "pt.alinma": "Alinma Bank", "pt.housing": "Ministry of Housing", "pt.habib": "Dr. Sulaiman Al Habib Medical Group",
     "pt.jarir": "Jarir Bookstore", "pt.osus": "OSUS",
-    "sec.bank": "Banking", "sec.telecom": "Telecom", "sec.energy": "Energy", "sec.gov": "Government",
-    "sec.health": "Healthcare", "sec.retail": "Retail", "sec.estate": "Real estate",
 
-    "contact.t1": "For partnerships and media enquiries,", "contact.t2": "let's talk.",
+    "contact.t1": "For partnerships and media enquiries,", "contact.t2": "let’s talk.",
     "contact.lead": "Contact Saudi Panther through these channels.",
     "footer.copy": "© 2026 Ameerah Bin Obaid. All rights reserved.", "footer.top": "Back to top"
   };
@@ -121,11 +115,6 @@
   var MSG = {
     ar: { title: "أميرة بن عبيد | المؤسِّسة والرئيسة التنفيذية ورئيسة النشر في سعودي بانثر", name: "أميرة بن عبيد", toEn: "Switch to English", toLight: "التبديل إلى الوضع الفاتح", toDark: "التبديل إلى الوضع الداكن", light: "الوضع الفاتح", dark: "الوضع الداكن", wait: "جارٍ تجهيز الملف…", saved: "تم حفظ السيرة الذاتية.", fail: "تعذّر التنزيل. حاول مرة أخرى.", none: "التنزيل غير متاح في هذا العرض." },
     en: { title: "Ameerah Bin Obaid | Founder, Chief Executive Officer and Head of Publishing at Saudi Panther", name: "Ameerah Bin Obaid", toAr: "التبديل إلى العربية", toLight: "Switch to light mode", toDark: "Switch to dark mode", light: "Light mode", dark: "Dark mode", wait: "Preparing the file…", saved: "CV saved.", fail: "The download failed. Try again.", none: "Downloads are not available in this view." }
-  };
-
-  var WORDS = {
-    ar: ["القيادة التنفيذية", "رئاسة النشر", "الإعلام الإخباري", "الأخبار المحلية", "الإعلام الرقمي", "سناب شات", "تيك توك", "إكس", "بناء الجمهور", "الشراكات التسويقية", "التأليف", "التعليم"],
-    en: ["Executive leadership", "Publishing", "News media", "Local news", "Digital media", "Snapchat", "TikTok", "X", "Audience building", "Marketing partnerships", "Writing", "Education"]
   };
 
   /* ------------------------------------------------------------------ */
@@ -167,10 +156,9 @@
     });
     $$('[data-cv="auto"]').forEach(function (a) { a.setAttribute("href", CV[lang]); });
     labelTheme();
-    buildWords();
-    splitHero();
     splitMotto();
-    if (timeline) timeline.update();
+    splitStatement();
+    if (timeline) timeline.layout();
   }
 
   var curtain = $(".curtain");
@@ -225,57 +213,14 @@
   });
 
   /* ------------------------------------------------------------------ */
-  /* Hero name: letter by letter in English, word by word in Arabic      */
-  /* (Arabic letters join, so they are never split).                     */
+  /* Hero: the light sweep plays again after a language switch           */
   /* ------------------------------------------------------------------ */
   var hero = $(".hero");
-  function splitHero() {
-    var count = 0;
-    $$(".hero__name .line__in").forEach(function (el) {
-      var text = el.textContent;
-      if (lang === "en" && !reduce) {
-        el.textContent = "";
-        el.classList.add("is-split");
-        el.setAttribute("aria-hidden", "true");
-        text.split("").forEach(function (ch) {
-          var s = doc.createElement("span");
-          s.className = ch === " " ? "ch ch--sp" : "ch";
-          s.textContent = ch === " " ? "\u00a0" : ch;
-          s.style.setProperty("--c", count++);
-          el.appendChild(s);
-        });
-      } else {
-        el.classList.remove("is-split");
-        el.removeAttribute("aria-hidden");
-        el.textContent = text;
-      }
-    });
-    var h1 = $(".hero__name");
-    if (h1) h1.setAttribute("aria-label", MSG[lang].name);
-  }
   function replayHero() {
     if (!hero) return;
     hero.classList.add("no-anim");
     void hero.offsetWidth;
     hero.classList.remove("no-anim");
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Marquees                                                            */
-  /* ------------------------------------------------------------------ */
-  function buildWords() {
-    var track = $("[data-words]");
-    if (!track) return;
-    track.textContent = "";
-    for (var r = 0; r < 4; r++) {
-      WORDS[lang].forEach(function (word) {
-        var item = doc.createElement("span");
-        item.className = "mq";
-        item.innerHTML = '<svg aria-hidden="true"><use href="#i-rosette"/></svg>';
-        item.appendChild(doc.createTextNode(word));
-        track.appendChild(item);
-      });
-    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -347,30 +292,23 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Scroll reveals                                                      */
+  /* First sight: the dial, the bars, the logo wall and the motto play   */
+  /* once when they come into view.                                      */
   /* ------------------------------------------------------------------ */
   var mottoLit = false;
-  function initReveal() {
+  function initSeen() {
     if (reduce || !hasIO) { mottoLit = true; lightMotto(true); return; }
     root.classList.add("anim");
-    $$("[data-rv-group]").forEach(function (group) {
-      $$("[data-rv]", group).forEach(function (el, i) { el.style.setProperty("--i", Math.min(i, 8)); });
-    });
+    $$(".wall li").forEach(function (li, i) { li.style.setProperty("--i", i); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var el = entry.target;
-        io.unobserve(el);
-        el.classList.add("in");
-        if (el.hasAttribute("data-rv")) {
-          // Once shown, hand the element back to its own hover transitions.
-          var wait = 1300 + (parseInt(el.style.getPropertyValue("--i"), 10) || 0) * 85;
-          window.setTimeout(function () { el.removeAttribute("data-rv"); el.style.removeProperty("--i"); }, wait);
-        }
-        if (el.classList.contains("motto")) { mottoLit = true; lightMotto(false); }
+        io.unobserve(entry.target);
+        entry.target.classList.add("in");
+        if (entry.target.hasAttribute("data-lit")) { mottoLit = true; lightMotto(false); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    $$("[data-rv], .shead, .contact__title, .motto").forEach(function (el) { io.observe(el); });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.2 });
+    $$("[data-seen], [data-lit]").forEach(function (el) { io.observe(el); });
   }
 
   /* ------------------------------------------------------------------ */
@@ -401,41 +339,32 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Story card: three chapters that play like a Snapchat story          */
+  /* Chapters: three panels that play like a Snapchat story and open on  */
+  /* a tap. They stop playing once the visitor chooses one.              */
   /* ------------------------------------------------------------------ */
-  function initStory() {
-    var el = $("[data-story]");
+  function initChapters() {
+    var el = $("[data-chapters]");
     if (!el) return;
-    var slides = $$(".story__slide", el);
-    var bars = $$(".story__bars span", el);
-    var now = $("[data-story-now]", el);
-    var index = 0;
-    var auto = !reduce; // plays by itself until the visitor steps through by hand
+    var panels = $$(".chapter", el);
+    var auto = !reduce;
 
     function show(i) {
-      index = (i + slides.length) % slides.length;
-      slides.forEach(function (s, k) { s.classList.toggle("is-on", k === index); });
-      bars.forEach(function (b, k) {
-        b.classList.remove("is-on");
-        b.classList.toggle("is-done", k < index || (!auto && k === index));
+      panels.forEach(function (p, k) {
+        var on = k === i;
+        p.classList.toggle("is-on", on);
+        p.classList.toggle("is-run", on && auto);
+        $(".chapter__btn", p).setAttribute("aria-expanded", on ? "true" : "false");
       });
-      if (now) now.textContent = index + 1;
-      if (auto) {
-        void bars[index].offsetWidth; // restart the fill
-        bars[index].classList.add("is-on");
-      }
     }
-    bars.forEach(function (b) {
-      b.addEventListener("animationend", function () { if (auto) show(index + 1); });
+    panels.forEach(function (p, i) {
+      $(".chapter__btn", p).addEventListener("click", function () { auto = false; show(i); });
+      $(".chapter__bar", p).addEventListener("animationend", function () { if (auto) show((i + 1) % panels.length); });
     });
-    function step(by) { auto = false; show(index + by); }
-    $(".story__tap--next", el).addEventListener("click", function () { step(1); });
-    $(".story__tap--prev", el).addEventListener("click", function () { step(-1); });
 
-    // Pause while someone is reading, and while the card is off screen.
+    // Pause while someone is reading, and while the panels are off screen.
     var held = false, offscreen = false;
     function sync() { el.classList.toggle("is-paused", held || offscreen); }
-    el.addEventListener("pointerenter", function () { held = true; sync(); });
+    el.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") { held = true; sync(); } });
     el.addEventListener("pointerleave", function () { held = false; sync(); });
     el.addEventListener("focusin", function () { held = true; sync(); });
     el.addEventListener("focusout", function () { held = false; sync(); });
@@ -462,7 +391,8 @@
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     var dpr = 1, W = 0, H = 0, pattern = null, lit = null, lctx = null;
-    var light = { x: 0, y: 0, tx: 0, ty: 0, r: 300 };
+    var light = { x: 0, y: 0, tx: 0, ty: 0, r: 300 }, nameAt = { x: 0, y: 0 };
+    var name = $(".hero__name", host); // the hero name catches the same light
     var visible = false, raf = 0, lastMove = -1e9, born = window.performance.now();
 
     function drawRosette(p, cx, cy, r, rnd) {
@@ -505,15 +435,23 @@
       lit.width = canvas.width; lit.height = canvas.height;
       lctx = lit.getContext("2d");
       light.r = Math.max(280, Math.min(W, H) * 0.66);
+      if (name) {
+        var nr = name.getBoundingClientRect(), hr = host.getBoundingClientRect();
+        nameAt.x = nr.left - hr.left; nameAt.y = nr.top - hr.top;
+      }
     }
 
     function paint() {
       if (!pattern) return;
+      if (name) {
+        name.style.setProperty("--lx", (light.x - nameAt.x).toFixed(1) + "px");
+        name.style.setProperty("--ly", (light.y - nameAt.y).toFixed(1) + "px");
+      }
       var cw = canvas.width, ch = canvas.height;
       var lx = light.x * dpr, ly = light.y * dpr, lr = light.r * dpr;
       ctx.clearRect(0, 0, cw, ch);
       var onPaper = theme === "light";
-      ctx.globalAlpha = onPaper ? 0.12 : 0.07;
+      ctx.globalAlpha = onPaper ? 0.2 : 0.15;
       ctx.drawImage(pattern, 0, 0);
       ctx.globalAlpha = 1;
       lctx.globalCompositeOperation = "source-over";
@@ -580,60 +518,151 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Journey: the spine fills and each year lights up as it is reached   */
+  /* Scroll-led parts share one frame loop                              */
   /* ------------------------------------------------------------------ */
-  var timeline = null;
-  function initTimeline() {
-    var wrap = $("[data-tl]");
-    if (!wrap) return;
-    var items = $$(".tl__item", wrap);
-    var spine = $(".tl__spine", wrap);
-    var fill = $(".tl__spine i", wrap);
+  var onScroll = [];
+  var queued = false;
+  function runScroll() { queued = false; onScroll.forEach(function (fn) { fn(); }); }
+  function queueScroll() { if (!queued) { queued = true; window.requestAnimationFrame(runScroll); } }
+  window.addEventListener("scroll", queueScroll, { passive: true });
+  window.addEventListener("resize", queueScroll);
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-    function setFill() {
-      var last = null;
-      items.forEach(function (it) { if (it.classList.contains("is-past")) last = it; });
-      var h = 0;
-      if (last) {
-        var node = $(".tl__node", last).getBoundingClientRect();
-        h = Math.max(0, node.top + node.height / 2 - spine.getBoundingClientRect().top);
-      }
-      fill.style.setProperty("--fill", h.toFixed(1) + "px");
-    }
-    if (reduce || !hasIO) {
-      items.forEach(function (it) { it.classList.add("is-past"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          // Reached once the item passes the lower third of the screen; it stays reached above the screen.
-          var reached = entry.isIntersecting || entry.boundingClientRect.top < 0;
-          entry.target.classList.toggle("is-past", reached);
-        });
-        setFill();
-      }, { rootMargin: "0px 0px -30% 0px" });
-      items.forEach(function (it) { io.observe(it); });
-    }
-    window.addEventListener("resize", setFill);
-    setFill();
-    timeline = { update: setFill };
+  /* About: the statement lights up word by word as it is read */
+  function splitStatement() {
+    if (reduce) return;
+    $$("[data-scrub]").forEach(function (p) {
+      var words = p.textContent.trim().split(/\s+/);
+      p.textContent = "";
+      words.forEach(function (word, i) {
+        var s = doc.createElement("span");
+        s.className = "w";
+        s.textContent = word;
+        p.appendChild(s);
+        if (i < words.length - 1) p.appendChild(doc.createTextNode(" "));
+      });
+    });
+    queueScroll();
+  }
+  function initStatement() {
+    if (reduce) return;
+    onScroll.push(function () {
+      var vh = window.innerHeight;
+      $$("[data-scrub]").forEach(function (p) {
+        var r = p.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var t = clamp01((vh * 0.84 - r.top) / (r.height + vh * 0.26));
+        var words = p.children, n = words.length;
+        for (var i = 0; i < n; i++) words[i].style.setProperty("--o", clamp01(t * (n + 4) - i).toFixed(2));
+      });
+    });
+  }
+
+  /* Publishing: the front page lies back, then stands up to be read */
+  function initSheet() {
+    var sheet = $("[data-sheet]");
+    if (!sheet || reduce) return;
+    var desk = sheet.parentElement; // measured instead of the sheet, which is itself transformed
+    onScroll.push(function () {
+      var top = desk.getBoundingClientRect().top, vh = window.innerHeight;
+      if (top > vh * 1.4 || top < -vh * 2) return;
+      sheet.style.setProperty("--s", clamp01((vh * 0.98 - top) / (vh * 0.62)).toFixed(3));
+    });
   }
 
   /* ------------------------------------------------------------------ */
-  /* Books: tilt toward the pointer                                      */
+  /* Journey: three lines (education, writing, Saudi Panther) show how   */
+  /* the careers overlapped. Wide screens travel sideways with the       */
+  /* scroll; phones and reduced motion read downwards.                   */
+  /* ------------------------------------------------------------------ */
+  var timeline = null;
+  function initTimeline() {
+    var sec = $(".journey"), pin = $(".journey__pin"), track = $(".tl__track"), box = $(".tl__lanes");
+    if (!sec || !track) return;
+    var items = $$(".tl__item", track);
+    var SPANS = [["edu", 0, 5], ["write", 2, 3], ["media", 4, -1]]; // line, first stop, last stop (-1: still going)
+    var RATIO = 0.8; // vertical scroll spent for each pixel travelled sideways
+    var wide = false, travel = 0, stops = [], nodes = [];
+
+    var lanes = SPANS.map(function (span) {
+      var el = doc.createElement("span");
+      el.className = "lane is-" + span[0];
+      el.appendChild(doc.createElement("i"));
+      box.appendChild(el);
+      return el;
+    });
+    items.forEach(function (item, i) {
+      item.getAttribute("data-lane").split(" ").forEach(function (lane) {
+        var el = doc.createElement("span");
+        el.className = "node is-" + lane;
+        box.appendChild(el);
+        nodes.push({ el: el, i: i });
+      });
+    });
+
+    function layout() {
+      wide = !reduce && window.innerWidth >= 1000 && window.innerHeight >= 600;
+      sec.classList.toggle("is-h", wide);
+      sec.style.height = "";
+      track.style.setProperty("--x", 0);
+      var t = track.getBoundingClientRect();
+      var rtl = root.dir === "rtl";
+      stops = items.map(function (item) {
+        var r = item.getBoundingClientRect();
+        if (wide) return (rtl ? t.right - r.right : r.left - t.left) + 8;
+        var w = $(".tl__when", item).getBoundingClientRect();
+        return w.top - t.top + w.height / 2;
+      });
+      var end = wide ? t.width : t.height;
+      travel = wide ? Math.max(0, t.width - pin.clientWidth) : 0;
+      if (wide) sec.style.height = Math.round(pin.offsetHeight + travel * RATIO) + "px";
+      SPANS.forEach(function (span, k) {
+        lanes[k].style.setProperty("--a", stops[span[1]].toFixed(1) + "px");
+        lanes[k].style.setProperty("--b", (span[2] < 0 ? end : stops[span[2]]).toFixed(1) + "px");
+      });
+      nodes.forEach(function (n) { n.el.style.setProperty("--at", stops[n.i].toFixed(1) + "px"); });
+      update();
+    }
+    function update() {
+      var fill;
+      if (reduce) fill = 1e6;
+      else if (wide) {
+        var r = sec.getBoundingClientRect();
+        var p = clamp01(-r.top / Math.max(1, r.height - pin.offsetHeight));
+        var x = p * travel;
+        track.style.setProperty("--x", ((root.dir === "rtl" ? 1 : -1) * x).toFixed(1));
+        fill = x + pin.clientWidth * (0.34 + 0.66 * p);
+      } else fill = window.innerHeight * 0.66 - track.getBoundingClientRect().top;
+      box.style.setProperty("--fill", fill.toFixed(1) + "px");
+      items.forEach(function (item, i) { item.classList.toggle("is-past", stops[i] <= fill); });
+      nodes.forEach(function (n) { n.el.classList.toggle("is-past", stops[n.i] <= fill); });
+    }
+    onScroll.push(update);
+    var timer = 0;
+    window.addEventListener("resize", function () { window.clearTimeout(timer); timer = window.setTimeout(layout, 150); });
+    window.addEventListener("load", layout);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(layout);
+    timeline = { layout: layout };
+    layout();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Books: turn toward the pointer; the cover opens                     */
   /* ------------------------------------------------------------------ */
   function initBooks() {
     if (!finePointer || reduce) return;
-    $$("[data-tilt]").forEach(function (book) {
-      var stage = book.closest(".book__stage") || book;
+    $$("[data-tilt]").forEach(function (stage) {
+      var book = $(".book3d", stage);
       stage.addEventListener("pointermove", function (e) {
         var r = stage.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
         stage.classList.add("is-live");
-        book.style.setProperty("--ry", (px * 38).toFixed(2) + "deg");
-        book.style.setProperty("--rx", (-py * 18).toFixed(2) + "deg");
+        book.style.setProperty("--ry", (px * 26).toFixed(2) + "deg");
+        book.style.setProperty("--rx", (-py * 10).toFixed(2) + "deg");
       });
       stage.addEventListener("pointerleave", function () {
+        stage.classList.remove("is-live");
         book.style.removeProperty("--ry");
         book.style.removeProperty("--rx");
       });
@@ -646,38 +675,31 @@
   function splitMotto() {
     var q = $("[data-lit]");
     if (!q) return;
-    var words = q.textContent.trim().split(/\s+/);
+    // each phrase keeps its own line where it can, and ".." stays with the word before it
+    var phrases = q.textContent.trim().replace(/\s+\.\./g, "\u00a0..").split(/[ \n]+/).reduce(function (list, word) {
+      var last = list[list.length - 1];
+      if (!last || /\.$/.test(last[last.length - 1])) list.push([word]); else last.push(word);
+      return list;
+    }, []);
     q.textContent = "";
-    words.forEach(function (word, i) {
-      var s = doc.createElement("span");
-      s.className = "w" + (mottoLit ? " lit" : "");
-      s.textContent = word;
-      q.appendChild(s);
-      if (i < words.length - 1) q.appendChild(doc.createTextNode(" "));
+    phrases.forEach(function (words, k) {
+      var box = doc.createElement("span");
+      box.className = "ph";
+      words.forEach(function (word, i) {
+        var s = doc.createElement("span");
+        s.className = "w" + (mottoLit ? " lit" : "");
+        s.textContent = word;
+        if (i) box.appendChild(doc.createTextNode(" "));
+        box.appendChild(s);
+      });
+      if (k) q.appendChild(doc.createTextNode(" "));
+      q.appendChild(box);
     });
   }
   function lightMotto(instant) {
     $$("[data-lit] .w").forEach(function (w, i) {
       if (instant) w.classList.add("lit");
       else window.setTimeout(function () { w.classList.add("lit"); }, 220 + i * 190);
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Pointer effects: magnetic buttons                                   */
-  /* ------------------------------------------------------------------ */
-  function initPointer() {
-    if (!finePointer || reduce) return;
-    $$("[data-magnetic]").forEach(function (btn) {
-      btn.addEventListener("pointermove", function (e) {
-        var r = btn.getBoundingClientRect();
-        btn.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.16).toFixed(1) + "px");
-        btn.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + "px");
-      });
-      btn.addEventListener("pointerleave", function () {
-        btn.style.removeProperty("--mx");
-        btn.style.removeProperty("--my");
-      });
     });
   }
 
@@ -766,13 +788,15 @@
   applyLang(asked ? asked[1] : (stored === "en" ? "en" : "ar"));
   root.classList.remove("pre-en");
   initNav();
-  initReveal();
+  initSeen();
   initCounters();
-  initStory();
+  initChapters();
   $$("[data-rosettes]").forEach(function (c, i) { rosettes(c, 7 + i * 11); });
+  initStatement();
+  initSheet();
   initTimeline();
   initBooks();
-  initPointer();
+  queueScroll();
   initCv();
   applyTheme(theme);
 })();
