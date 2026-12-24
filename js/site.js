@@ -1,6 +1,6 @@
 /* Ameerah Bin Obaid — portfolio behaviour.
    Progressive enhancement: the page reads fully in Arabic without this file.
-   Parts: language, theme, navigation, first sight, counters, chapters, rosette canvas, scroll-led parts
+   Parts: language, theme, navigation, first sight, counters, chapters, the light, scroll-led parts
    (statement, timeline, front page), books, motto, CV download. */
 (function () {
   "use strict";
@@ -184,7 +184,6 @@
   /* ------------------------------------------------------------------ */
   /* Theme: dark by default, light on request; the choice is remembered. */
   /* ------------------------------------------------------------------ */
-  var painters = []; // the rosette canvases, repainted when the theme changes
   function labelTheme() {
     var toLight = theme === "dark";
     $$("[data-theme-toggle]").forEach(function (btn) {
@@ -202,7 +201,6 @@
     var cs = $('meta[name="color-scheme"]');
     if (cs) cs.setAttribute("content", theme);
     labelTheme();
-    painters.forEach(function (paint) { paint(); });
   }
   $$("[data-theme-toggle]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -375,105 +373,32 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Rosette canvas: a panther's ghost spots, shown where the light falls */
+  /* The light: one soft light drifts behind the page, follows the       */
+  /* pointer, and glints on her name as it passes                        */
   /* ------------------------------------------------------------------ */
-  function mulberry(seed) {
-    return function () {
-      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-
-  function rosettes(canvas, seed) {
-    var host = canvas.parentElement;
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    var dpr = 1, W = 0, H = 0, pattern = null, lit = null, lctx = null;
-    var light = { x: 0, y: 0, tx: 0, ty: 0, r: 300 }, nameAt = { x: 0, y: 0 };
-    var name = $(".hero__name", host); // the hero name catches the same light
+  function initLight(box, seed) {
+    var host = box.parentElement, glow = box.firstElementChild;
+    var name = $(".hero__name", host);
+    var W = 0, H = 0, nameAt = { x: 0, y: 0 };
+    var light = { x: 0, y: 0, tx: 0, ty: 0 };
     var visible = false, raf = 0, lastMove = -1e9, born = window.performance.now();
 
-    function drawRosette(p, cx, cy, r, rnd) {
-      var n = 4 + Math.floor(rnd() * 3);
-      var a0 = rnd() * Math.PI * 2;
-      for (var i = 0; i < n; i++) {
-        if (rnd() < 0.14) continue; // a gap in the ring
-        var a = a0 + (i / n) * Math.PI * 2 + (rnd() - 0.5) * 0.35;
-        var rr = r * (0.85 + rnd() * 0.3);
-        p.beginPath();
-        p.ellipse(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, r * (0.34 + rnd() * 0.16), r * (0.17 + rnd() * 0.1), a + Math.PI / 2 + (rnd() - 0.5) * 0.5, 0, Math.PI * 2);
-        p.fill();
-      }
-      if (rnd() < 0.32) {
-        p.beginPath();
-        p.ellipse(cx, cy, r * 0.17, r * 0.12, rnd() * 3, 0, Math.PI * 2);
-        p.fill();
-      }
-    }
-
-    function build() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    function measure() {
       W = host.clientWidth; H = host.clientHeight;
-      if (!W || !H) return;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      pattern = doc.createElement("canvas");
-      pattern.width = canvas.width; pattern.height = canvas.height;
-      var p = pattern.getContext("2d");
-      p.scale(dpr, dpr);
-      p.fillStyle = "#7C967A";
-      var rnd = mulberry(seed);
-      var step = W < 700 ? 76 : 98;
-      var row = 0;
-      for (var y = -step; y < H + step; y += step * 0.86, row++) {
-        for (var x = -step + (row % 2 ? step / 2 : 0); x < W + step; x += step) {
-          drawRosette(p, x + (rnd() - 0.5) * step * 0.5, y + (rnd() - 0.5) * step * 0.5, step * (0.2 + rnd() * 0.14), rnd);
-        }
-      }
-      lit = doc.createElement("canvas");
-      lit.width = canvas.width; lit.height = canvas.height;
-      lctx = lit.getContext("2d");
-      light.r = Math.max(280, Math.min(W, H) * 0.66);
-      if (name) {
-        var nr = name.getBoundingClientRect(), hr = host.getBoundingClientRect();
-        nameAt.x = nr.left - hr.left; nameAt.y = nr.top - hr.top;
-      }
+      if (!name) return;
+      var nr = name.getBoundingClientRect(), hr = host.getBoundingClientRect();
+      nameAt.x = nr.left - hr.left; nameAt.y = nr.top - hr.top;
     }
-
     function paint() {
-      if (!pattern) return;
-      if (name) {
-        name.style.setProperty("--lx", (light.x - nameAt.x).toFixed(1) + "px");
-        name.style.setProperty("--ly", (light.y - nameAt.y).toFixed(1) + "px");
-      }
-      var cw = canvas.width, ch = canvas.height;
-      var lx = light.x * dpr, ly = light.y * dpr, lr = light.r * dpr;
-      ctx.clearRect(0, 0, cw, ch);
-      var onPaper = theme === "light";
-      ctx.globalAlpha = onPaper ? 0.2 : 0.15;
-      ctx.drawImage(pattern, 0, 0);
-      ctx.globalAlpha = 1;
-      lctx.globalCompositeOperation = "source-over";
-      lctx.clearRect(0, 0, cw, ch);
-      var g = lctx.createRadialGradient(lx, ly, 0, lx, ly, lr);
-      g.addColorStop(0, "rgba(255,255,255,0.6)");
-      g.addColorStop(0.45, "rgba(255,255,255,0.2)");
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      lctx.fillStyle = g;
-      lctx.fillRect(0, 0, cw, ch);
-      lctx.globalCompositeOperation = "source-in";
-      lctx.drawImage(pattern, 0, 0);
-      lctx.globalCompositeOperation = "source-atop"; // warm the centre of the light with gold
-      var g2 = lctx.createRadialGradient(lx, ly, 0, lx, ly, lr * 0.42);
-      var warm = onPaper ? "176,128,40" : "240,206,140";
-      g2.addColorStop(0, "rgba(" + warm + ",0.9)");
-      g2.addColorStop(1, "rgba(" + warm + ",0)");
-      lctx.fillStyle = g2;
-      lctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(lit, 0, 0);
+      glow.style.setProperty("--x", light.x.toFixed(1) + "px");
+      glow.style.setProperty("--y", light.y.toFixed(1) + "px");
+      // the see-through dots shift slightly with the light, for depth
+      box.style.setProperty("--px", (W ? Math.max(-1, Math.min(1, light.x / W * 2 - 1)) * (root.dir === "rtl" ? 1 : -1) : 0).toFixed(3));
+      box.style.setProperty("--py", (H ? Math.max(-1, Math.min(1, light.y / H * 2 - 1)) : 0).toFixed(3));
+      if (!name) return;
+      name.style.setProperty("--lx", (light.x - nameAt.x).toFixed(1) + "px");
+      name.style.setProperty("--ly", (light.y - nameAt.y).toFixed(1) + "px");
     }
-
     function frame(now) {
       raf = 0;
       if (!visible) return;
@@ -482,7 +407,7 @@
         light.tx = W * (0.5 + 0.34 * Math.sin(t * 0.23 + seed));
         light.ty = H * (0.46 + 0.26 * Math.sin(t * 0.31 + 1.3));
       }
-      var ease = t < 3 ? 0.028 : 0.075;
+      var ease = t < 3 ? 0.028 : 0.06;
       light.x += (light.tx - light.x) * ease;
       light.y += (light.ty - light.y) * ease;
       paint();
@@ -490,15 +415,17 @@
     }
     function start() { if (!raf && visible && !reduce) raf = window.requestAnimationFrame(frame); }
 
-    build();
-    painters.push(paint);
-    // The light sweeps in from the reading edge.
-    light.x = root.dir === "rtl" ? W + 260 : -260; light.y = H * 0.3;
-    light.tx = W * 0.5; light.ty = H * 0.45;
-    if (reduce) { light.x = W * (root.dir === "rtl" ? 0.7 : 0.3); light.y = H * 0.4; paint(); }
+    measure();
+    if (reduce) { // a still light over the reading side
+      light.x = W * (root.dir === "rtl" ? 0.7 : 0.3); light.y = H * 0.4;
+    } else { // it comes in from the reading edge
+      light.x = root.dir === "rtl" ? W + 260 : -260; light.y = H * 0.3;
+      light.tx = W * 0.5; light.ty = H * 0.45;
+    }
+    paint();
 
     host.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
+      if (e.pointerType === "touch" || reduce) return;
       var rect = host.getBoundingClientRect();
       light.tx = e.clientX - rect.left; light.ty = e.clientY - rect.top;
       lastMove = window.performance.now();
@@ -506,7 +433,7 @@
     var resizeTimer = 0;
     window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(function () { build(); if (reduce) paint(); }, 180);
+      resizeTimer = window.setTimeout(function () { measure(); if (reduce) paint(); }, 180);
     });
     if (hasIO) {
       new IntersectionObserver(function (entries) {
@@ -791,7 +718,7 @@
   initSeen();
   initCounters();
   initChapters();
-  $$("[data-rosettes]").forEach(function (c, i) { rosettes(c, 7 + i * 11); });
+  $$("[data-light]").forEach(function (box, i) { initLight(box, 7 + i * 11); });
   initStatement();
   initSheet();
   initTimeline();
